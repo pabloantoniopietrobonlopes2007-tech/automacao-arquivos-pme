@@ -1,0 +1,17 @@
+# Ambiente virtual e cache do Python
+.venv/
+__pycache__/
+*.pyc
+
+# Segredos (chaves de API da IA!)
+.env
+
+# Dados de teste e saídas geradas
+dados_teste/
+*.zip
+saida/
+pasta_organizada_por_*/
+
+# Arquivos do sistema e do editor
+.vscode/
+Thumbs.db
