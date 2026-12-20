@@ -18,7 +18,7 @@ def verificacao_int(msg, minimo=0):
         return numero
 
 if __name__ == '__main__':
-    tipo_organizacao = verificacao_int("Deseja organizar os arquivos por extensão(1), tamanho(2) ou os dois(3)? ")
+    tipo_organizacao = verificacao_int("Deseja organizar os arquivos por extensão(1), tamanho(2) ou palavra chave(3)? ")
     if tipo_organizacao == 1:
         from raio_x_extensao import categorizar_por_extensao
         categorizar_por_extensao(dados_teste, pasta_organizada)
@@ -32,13 +32,8 @@ if __name__ == '__main__':
         categorizar_por_tamanho(dados_teste, pasta_organizada, pequeno, medio)
 
     elif tipo_organizacao == 3:
-        from raio_x_extensao import categorizar_por_extensao
-        from raio_x_tamanho import categorizar_por_tamanho
-        print("Um KiloByte (KB) é igual a 1024 bytes e um MegaByte (MB) é igual a 1024 KB.")
-        pequeno = verificacao_int("Digite o tamanho máximo para arquivos pequenos (em KiloBytes): ")
-        medio = verificacao_int("Digite o tamanho máximo para arquivos médios (em KiloBytes): ", pequeno + 1)
-        categorizar_por_extensao(dados_teste, pasta_organizada)
-        categorizar_por_tamanho(dados_teste, pasta_organizada, pequeno, medio)
+        from separacao_palavra_chave import categorizar_por_palavra_chave
+        categorizar_por_palavra_chave(dados_teste, pasta_organizada)
 
     else:
         print(f"Opção inválida: {tipo_organizacao}. Escolha 1, 2 ou 3.")

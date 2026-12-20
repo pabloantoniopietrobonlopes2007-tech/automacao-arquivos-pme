@@ -60,30 +60,32 @@ def classificar(nome_arquivo, pasta_destino):
         arquivos_classificados[CATEGORIA_PADRAO].append(nome_arquivo)
         return CATEGORIA_PADRAO
 
-path = Path(__file__).parent
+def categorizar_por_palavra_chave(pasta_dados, origem):
+    pasta_organizada = origem / 'pasta_organizada_por_palavra_chave'
+    if pasta_dados.exists() and pasta_dados.is_dir():
+        # recria do zero a cada execução, para não acumular cópias repetidas (4)
+        rmtree(pasta_organizada, ignore_errors=True)
+        for arq in pasta_dados.rglob("*"):
+            if arq.is_file():
+                categoria = classificar(arq.name, pasta_dados)
+                # variável nova, para não mudar pasta_organizada a cada arquivo (2)
+                pasta_categoria = pasta_organizada / categoria
+                # parents=True cria também a pasta principal, se ainda não existir (1)
+                pasta_categoria.mkdir(parents=True, exist_ok=True)
 
-pasta_dados = path / 'dados_teste'
-pasta_organizada = path / 'pasta_organizada_por_palavra_chave'
+                destino = pasta_categoria / arq.name
+                contador = 1
+                while destino.exists():
+                    destino = pasta_categoria / f"{arq.stem}_{contador}{arq.suffix}"
+                    contador += 1
+
+                copy2(arq, destino)  # usa o nome sem conflito calculado acima (3)
+                print(f"Arquivo {arq.name} classificado como {categoria}")
+    else:
+        print(f"Pasta não encontrada: {pasta_dados}")
 
 
-if pasta_dados.exists() and pasta_dados.is_dir():
-    # recria do zero a cada execução, para não acumular cópias repetidas (4)
-    rmtree(pasta_organizada, ignore_errors=True)
-    for arq in pasta_dados.rglob("*"):
-        if arq.is_file():
-            categoria = classificar(arq.name, pasta_dados)
-            # variável nova, para não mudar pasta_organizada a cada arquivo (2)
-            pasta_categoria = pasta_organizada / categoria
-            # parents=True cria também a pasta principal, se ainda não existir (1)
-            pasta_categoria.mkdir(parents=True, exist_ok=True)
-
-            destino = pasta_categoria / arq.name
-            contador = 1
-            while destino.exists():
-                destino = pasta_categoria / f"{arq.stem}_{contador}{arq.suffix}"
-                contador += 1
-
-            copy2(arq, destino)  # usa o nome sem conflito calculado acima (3)
-            print(f"Arquivo {arq.name} classificado como {categoria}")
-else:
-    print(f"Pasta não encontrada: {pasta_dados}")
+# só roda quando o arquivo é executado direto, não quando é importado
+# if __name__ == '__main__':
+#     path = Path(__file__).parent
+#     categorizar_por_palavra_chave(path / 'dados_teste', path)
