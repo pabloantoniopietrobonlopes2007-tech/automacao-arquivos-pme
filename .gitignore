@@ -1,10 +1,13 @@
 # Ambiente virtual e cache do Python
+venv/
 .venv/
 __pycache__/
-*.pyc
+*.py[cod]
+.pytest_cache/
 
 # Segredos (chaves de API da IA!)
 .env
+.env.*
 
 # Dados de teste e saídas geradas
 dados_teste/
